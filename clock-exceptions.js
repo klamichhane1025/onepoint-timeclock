@@ -34,6 +34,6 @@ function panel(entries,stores,store,employees,compact=false){
  const details=rows.map(r=>{const x=r.entry,tz=x.timezone_snapshot||store.timezone,a=ms(x.actual_clock_in),b=ms(x.actual_clock_out),q=ms(x.payable_clock_out),end=valid(b)?b:valid(q)?q:Date.now(),h=valid(a)?((end-a)/H).toFixed(2)+' h':'—';return '<div style="padding:8px 0;border-top:1px solid var(--color-border-soft,#e2e8f0);overflow-wrap:anywhere"><b>'+escape(names.get(x.employee_id)||'Employee')+' · '+escape(h)+'</b><div class="muted">'+escape(fmt(x.actual_clock_in,tz))+' → '+escape(x.actual_clock_out?fmt(x.actual_clock_out,tz):x.payable_clock_out?'Estimated '+fmt(x.payable_clock_out,tz):'Still open')+'</div><div style="font-weight:600;color:'+(r.level===3?'#b91c1c':'#92400e')+'">'+escape(r.flags.join(' · '))+'</div></div>'}).join('');
  return '<div class="'+(compact?'section':'card section')+'" style="min-width:0"><details class="opClockExceptions" '+(compact?'':'open')+'><summary style="cursor:pointer;font-weight:700;color:'+color+'">Clock exceptions · '+escape(label)+'</summary><div class="muted" style="margin:6px 0">Last 35 days of loaded punches and older open shifts. Review only; payroll unchanged.</div>'+details+'</details></div>';
 }
-document.addEventListener('click',e=>{if(e.target.closest('.opClockExceptions'))e.stopPropagation()});
+
 window.onePointClockExceptions={scan,forStore,panel};
 })();
